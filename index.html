@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trasluz, clínica dental en Medellín</title>
+<meta name="description" content="Clínica dental en Medellín. Revisamos cada diente a contraluz para ver fisuras y caries antes de que duelan. Precios a la vista y citas por WhatsApp.">
+<meta name="theme-color" content="#140803">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="preload" href="modelos/dientes.bin" as="fetch" crossorigin>
+<meta property="og:title" content="Trasluz, clínica dental">
+<meta property="og:description" content="Vemos venir la caries.">
+<meta property="og:image" content="https://trasluz-dental.netlify.app/docs/capturas/portada.jpg">
+</head>
+<body>
+<a class="salto" href="#cita">Ir a pedir cita</a>
+
+<header class="cima">
+  <a class="logo" href="#inicio" aria-label="Trasluz, inicio">
+    <svg viewBox="8 8 32 34" aria-hidden="true"><path d="M24 12.600C20.600 9 11 8.400 10 17.500c-.7 6.300 2.700 8.700 3.600 13.500.8 4.300 1 9 4 9 3.700 0 2.900-9.500 6.400-9.500Z" fill="currentColor"/><path d="M24 12.600C27.400 9 37 8.400 38 17.500c.7 6.300-2.700 8.700-3.600 13.500-.8 4.300-1 9-4 9-3.700 0-2.900-9.500-6.400-9.500Z" fill="#f0a63a"/></svg>
+    Trasluz
+  </a>
+  <p class="estado" role="status"></p>
+</header>
+
+<nav class="barra" aria-label="Principal">
+  <a href="#luz">La luz</a>
+  <a href="#visita">Tu visita</a>
+  <a href="#precios">Precios</a>
+  <a href="#clinica">Clínica</a>
+  <a class="pedir" href="#cita">Pedir cita</a>
+</nav>
+
+<main>
+<section class="portada" id="inicio" data-tono="oscuro">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div class="portada-texto">
+    <p class="pliegue suave" data-pliegue>Clínica dental en Medellín</p>
+    <h1 data-pliegue>Vemos venir <em>la caries</em></h1>
+    <p class="entrada">Pasamos luz a través de cada diente. Así aparecen las fisuras y las caries que el espejo no muestra, cuando todavía son fáciles de tratar.</p>
+  </div>
+</section>
+
+<section class="laboratorio" id="luz" data-tono="oscuro">
+  <canvas id="molar" aria-hidden="true"></canvas>
+  <div class="lab-texto">
+    <h2 data-pliegue><span class="ln">Mueve la luz.</span> <span class="ln">El diente habla.</span></h2>
+    <p>Un diente sano se enciende entero. Cuando algo anda mal, la luz se corta. Se llama transiluminación y no usa radiación.</p>
+    <fieldset class="modos">
+      <legend class="sr">Estado del diente</legend>
+      <label><input type="radio" name="modo" value="0" checked><span>Sano</span></label>
+      <label><input type="radio" name="modo" value="1"><span>Con fisura</span></label>
+      <label><input type="radio" name="modo" value="2"><span>Con caries</span></label>
+    </fieldset>
+    <p class="lectura" aria-live="polite"></p>
+    <label class="mando"><span>Posición de la luz</span><input type="range" id="lampara" min="-100" max="100" value="-55" aria-label="Posición de la luz, de izquierda a derecha"></label>
+  </div>
+</section>
+
+<section class="encender" data-tono="oscuro" aria-label="La consulta">
+  <div class="fijo">
+    <picture><source media="(max-width:700px)" srcset="img/lampara-ambar-900.webp"><img class="apagada" src="img/lampara-ambar.webp" alt="" loading="lazy"></picture>
+    <picture class="prendida"><source media="(max-width:700px)" srcset="img/lampara-900.webp"><img src="img/lampara.webp" alt="Una odontóloga enciende y acomoda la lámpara de la consulta" loading="lazy"></picture>
+    <h2 class="antes">Primero miramos.</h2>
+    <h2 class="despues">Después<br>decides tú.</h2>
+  </div>
+</section>
+
+<section class="visita" id="visita" data-tono="claro">
+  <div class="ancho">
+    <header class="cab"><h2 data-pliegue>Tu primera visita dura 45 minutos</h2><p>Cuesta $60.000 y se descuenta del tratamiento, si decides hacerlo.</p></header>
+    <div class="visita-rejilla">
+      <div class="marcos" aria-hidden="true"></div>
+      <ol class="pasos"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="precios" id="precios" data-tono="claro">
+  <div class="ancho">
+    <header class="cab"><h2 data-pliegue>El precio, antes de sentarte</h2><p>Si tu caso cuesta más que lo que ves aquí, te lo decimos antes de empezar. Nunca después.</p></header>
+    <div class="lista"></div>
+  </div>
+</section>
+
+<section class="miedo" data-tono="claro">
+  <img src="img/sonrisa.webp" srcset="img/sonrisa-900.webp 900w, img/sonrisa.webp 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Una odontóloga se baja el tapabocas y le sonríe a su paciente" loading="lazy">
+  <div>
+    <h2 data-pliegue>Levantas la mano y paramos</h2>
+    <p>Mucha gente llega con miedo. Trabajamos con eso, sin regaños.</p>
+    <ul>
+      <li><b>Nada sin avisar.</b> Te contamos cada paso antes de hacerlo.</li>
+      <li><b>Anestesia con tiempo.</b> Esperamos a que haga efecto y lo comprobamos contigo.</li>
+      <li><b>Pausas cuando quieras.</b> La cita se alarga, no se apura.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="clinica" id="clinica" data-tono="claro">
+  <div class="ancho"><header class="cab"><h2 data-pliegue>Conoce la clínica</h2><p>El Poblado, Medellín. Lunes a viernes de 8&nbsp;a.&nbsp;m. a 6&nbsp;p.&nbsp;m., sábados hasta la&nbsp;1&nbsp;p.&nbsp;m.</p></header></div>
+  <div class="tira" tabindex="0" role="region" aria-label="Fotos de la clínica">
+    <figure class="g"><img src="img/consultorio.webp" srcset="img/consultorio-900.webp 900w, img/consultorio.webp 1800w" sizes="80vw" alt="Consultorio con sillón dental, piso de madera y panel de vidrio con un bosque de abedules" loading="lazy"><figcaption>Un consultorio por paciente, con luz de día</figcaption></figure>
+    <figure><img src="img/odontologo-900.webp" alt="Odontólogo de uniforme azul, sonriente y de brazos cruzados" loading="lazy"><figcaption>Te atiende la misma persona de principio a fin</figcaption></figure>
+    <figure><img src="img/espejos-900.webp" alt="Espejos dentales en una bandeja azul" loading="lazy"><figcaption>Instrumental esterilizado para cada cita</figcaption></figure>
+    <figure class="g"><img src="img/silla.webp" srcset="img/silla-900.webp 900w, img/silla.webp 1800w" sizes="80vw" alt="Sillón dental reclinado junto a un mueble de madera oscura" loading="lazy"><figcaption>Pantalla frente al sillón para ver lo que vemos</figcaption></figure>
+    <figure><img src="img/modelo-900.webp" alt="Una mano sostiene un modelo de yeso de una dentadura" loading="lazy"><figcaption>Modelos de tu mordida para planear coronas</figcaption></figure>
+  </div>
+</section>
+
+<section class="cita" id="cita" data-tono="oscuro">
+  <div class="ancho">
+    <h2 data-pliegue>Pide tu cita</h2>
+    <form>
+      <div class="campos">
+        <fieldset><legend>¿Qué necesitas?</legend><div class="fichas" id="motivos"></div></fieldset>
+        <fieldset><legend>¿Qué día?</legend><div class="dias" id="dias"></div></fieldset>
+        <fieldset><legend>¿A qué hora?</legend><div class="fichas" id="horas"></div></fieldset>
+      </div>
+      <div class="resumen">
+        <p class="resumen-texto" aria-live="polite"></p>
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" autocomplete="name" required maxlength="60">
+        <button class="enviar">Enviar por WhatsApp</button>
+        <p class="nota">Se abre WhatsApp con el mensaje listo. Te confirmamos la hora por ahí.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer data-tono="oscuro">
+  <p class="gigante" aria-hidden="true">Trasluz</p>
+  <div class="ancho pie"><p>El Poblado, Medellín</p><p>Lunes a viernes, 8&nbsp;a.&nbsp;m. a 6&nbsp;p.&nbsp;m.<br>Sábados, 8&nbsp;a.&nbsp;m. a 1 p.&nbsp;m.</p><p>Proyecto demostrativo. La clínica, los precios y los horarios son inventados, y las fotos son de banco.</p></div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

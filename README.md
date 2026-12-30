@@ -2,7 +2,7 @@
 
 Web y marca de una clínica dental ficticia. Empieza a oscuras, con dientes a contraluz, y se enciende al bajar. Es un sitio estático, sin dependencias ni compilación.
 
-**[Ver la demo](https://trasluz-dental.netlify.app)**
+**[Ver la demo](https://trasluz.trescuadras.com)**
 
 > Proyecto demostrativo. La clínica, los precios y los horarios son inventados, y las fotos son de banco.
 

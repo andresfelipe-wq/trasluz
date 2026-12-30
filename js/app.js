@@ -4,6 +4,7 @@ import { escena } from './luz.js';
 const NEGOCIO = { whatsapp: '', semana: [8, 18], sabado: [8, 13], festivos: ['01-01', '05-01', '07-20', '08-07', '12-08', '12-25'] };
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+if (location.hostname.endsWith('.netlify.app')) document.documentElement.classList.add('sello');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 

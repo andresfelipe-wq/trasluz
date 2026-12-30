@@ -159,3 +159,6 @@ footer{background:var(--noche);padding-bottom:118px;overflow:hidden}
   html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
   .espera .pal i{opacity:1;transform:none}.encender{height:100svh}.antes{display:none}.despues{opacity:1;translate:none}.prendida{clip-path:none}
 }
+
+/* el plan gratuito de Netlify pone un sello abajo a la derecha: la barra sube para no quedar tapada */
+@media(max-width:900px){.sello{--s:52px}.sello .barra{bottom:calc(max(20px,env(safe-area-inset-bottom)) + var(--s))}.sello .portada-texto{bottom:calc(112px + var(--s))}.sello .lab-texto{padding-bottom:calc(104px + var(--s))}.sello .fijo h2{bottom:calc(120px + var(--s))}.sello footer{padding-bottom:calc(118px + var(--s))}}
